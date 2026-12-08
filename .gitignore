@@ -1,0 +1,11 @@
+# 打包与安装产物
+dist/
+
+# 插件发布包（由 tools/pack-plugin.mjs 生成）
+*.zip
+
+# 运行日志
+*.log
+
+# 插件目录里的构建/导出目录
+out/

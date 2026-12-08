@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "updatedAt": "2026-12-08T06:39:43Z",
+  "snowlora": {
+    "version": "0.3.0",
+    "url": "https://github.com/SnowLuma/SnowLora/releases/latest"
+  },
+  "plugins": [
+    {
+      "id": "qqnt-liuli-theme",
+      "name": "琉璃主题",
+      "author": "LilycleHeart",
+      "repo": "LilycleHeart/qqnt-liuli-theme",
+      "description": "毛玻璃风格的 QQNT 主题，支持壁纸、配色和动效",
+      "version": "1.3.5+snowlora.2",
+      "minSnowLora": "0.3.0",
+      "url": "https://github.com/LilycleHeart/qqnt-liuli-theme/releases/download/v1.3.5%2Bsnowlora.2/qqnt-liuli-theme-1.3.5%2Bsnowlora.2.zip",
+      "sha256": "ca94fca74bcc1629801a37948063675e441e37a27757bbe982ecb00d1a5266c4",
+      "size": 188968,
+      "notes": "SnowLora 版首个上架版本。\n- 修复设置页标题显示成「琉璃通用」的问题\n- 源码已移到 main 分支，LiteLoader 版在 liteloader 分支"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LilycleHeart/snowlora-plugins/main/docs/index.schema.json",
+  "title": "SnowLora 插件索引",
+  "description": "main 分支根目录的 plugins.json。权威字段规则见 snowlora-installer/docs/plugin-update-contract.md 第 3 节；本文件是它的机器可读版本。所有长度按 Unicode 码点计（JSON Schema 的 maxLength/minLength 本身就是码点数）。id 唯一性、保留 id、url 里的 owner/repo 与 repo 字段一致、单条无效跳过等跨字段约束由 tools/validate-index.mjs 执行，JSON Schema 无法表达。schema 2 不做前向兼容：字段只按本文件定义，未知字段一律拒绝。",
+  "type": "object",
+  "required": ["schema", "updatedAt", "snowlora", "plugins"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "description": "索引格式版本，固定 2。设置页遇到别的值时整份索引按「更新源暂不可用」处理。",
+      "type": "integer",
+      "const": 2
+    },
+    "updatedAt": {
+      "description": "索引最后更新时间，UTC，格式 yyyy-MM-ddTHH:mm:ssZ（可带小数秒）。提 PR 改条目时必须同步更新。",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "snowlora": {
+      "description": "本体（SnowLora 安装器）的版本信息，只用于设置页提示本体更新。",
+      "type": "object",
+      "required": ["version", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "description": "生成本次索引时的本体版本。",
+          "type": "string",
+          "pattern": "^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+snowlora\\.(\\d+))?$"
+        },
+        "url": {
+          "description": "本体发布页。",
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/(?:latest|tag/[^/]+)$"
+        }
+      }
+    },
+    "plugins": {
+      "description": "插件条目数组。每个 id 只能出现一次（不区分大小写）。单条无效时设置页跳过该条并列出原因，不影响其他条目；id 重复时整份索引无效。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "author", "repo", "version", "url", "sha256", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "插件 id，与 zip 里 snowlora-plugin.json 的 id 一致。规则同 plugin-spec.md 第 4 节；不得为保留 id snowlora-settings（不区分大小写，此处只校验正则可表达的部分）；必须全小写；索引内不得重复。",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+          },
+          "name": {
+            "description": "显示名称，1–24 个字符，按 Unicode 码点计。",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "author": {
+            "description": "作者名，1–32 个字符，按 Unicode 码点计。",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "repo": {
+            "description": "插件源码 / release 所在的开发者仓库，owner/name，两段都匹配 ^[A-Za-z0-9_.-]{1,100}$。",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$"
+          },
+          "description": {
+            "description": "一句话说明，显示在插件卡片上。0–80 个字符，按 Unicode 码点计。",
+            "type": "string",
+            "maxLength": 80
+          },
+          "version": {
+            "description": "最新版本，规则同 plugin-spec.md 第 5 节；必须与 zip 里 snowlora-plugin.json 的 version 完全一致。",
+            "type": "string",
+            "pattern": "^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+snowlora\\.(\\d+))?$"
+          },
+          "minSnowLora": {
+            "description": "需要的最低本体版本；缺省表示不检查兼容性。",
+            "type": "string",
+            "pattern": "^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+snowlora\\.(\\d+))?$"
+          },
+          "url": {
+            "description": "zip 下载地址，必须是 https://github.com/<owner>/<repo>/releases/download/<tag>/<文件名>.zip，owner/repo 与 repo 字段一致（不区分大小写）；不得带 query、hash、凭据、端口。",
+            "type": "string",
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/[^/]+/[^/]+\\.zip$"
+          },
+          "sha256": {
+            "description": "zip 的 SHA-256，64 位小写十六进制。设置页下载后强校验。",
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size": {
+            "description": "zip 字节数，正整数，不超过 20 MB（20971520 字节）。",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20971520
+          },
+          "notes": {
+            "description": "更新说明，纯文本，可以多行。0–2000 个字符，按 Unicode 码点计。",
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  }
+}

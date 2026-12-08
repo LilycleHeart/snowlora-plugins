@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SnowLora 插件自描述文件",
+  "description": "assets/<id>/snowlora-plugin.json。规范见 docs/plugin-spec.md；本文件是它的机器可读版本。注意：安装器对未知字段是忽略而不是报错，这里的 additionalProperties 为 false 表示“规范不允许新增字段”。保留 id 与规则名唯一性等跨字段约束由安装器执行，JSON Schema 无法表达。name / author / description 的长度按 Unicode 码点计（JSON Schema 的 maxLength/minLength 即码点数）。",
+  "type": "object",
+  "required": ["schema", "id", "name", "version", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "description": "格式版本，固定 1。当前安装器不校验该值。",
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "description": "插件 id，必须与所在目录名一致；不得为保留 id snowlora-settings（不区分大小写，此处只校验正则可表达的部分）。",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "name": {
+      "description": "显示名称，1–24 个字符（按 Unicode 码点计），显示在插件卡片和索引里。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+    },
+    "author": {
+      "description": "作者名，1–32 个字符（按 Unicode 码点计）。可选；索引条目的 author 缺省时由打包脚本从这里取。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "description": {
+      "description": "一句话说明，显示在插件卡片上。0–80 个字符（按 Unicode 码点计）。缺省视为空串。",
+      "type": "string",
+      "maxLength": 80
+    },
+    "version": {
+      "description": "版本号：semver + 可选 +snowlora.N 构建号。必须能与该正则匹配，且必须与索引条目的 version 完全一致。",
+      "type": "string",
+      "pattern": "^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+snowlora\\.(\\d+))?$"
+    },
+    "minSnowLora": {
+      "description": "最低兼容的 SnowLora 本体版本。缺省表示不检查兼容性。",
+      "type": "string",
+      "pattern": "^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+snowlora\\.(\\d+))?$"
+    },
+    "rules": {
+      "description": "注入规则表。安装时展开成 snowlora.json 的 rules 条目，至少一条。",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "script"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "规则名。同一插件内唯一，且不得与其他插件重名；它是用户开关状态的锚点，更新时按名字保留 enabled。",
+            "type": "string",
+            "minLength": 1
+          },
+          "title_contains": {
+            "description": "窗口标题包含此子串时才注入，非空字符串，缺省 QQ。现有取值只有 QQ 与 设置。",
+            "type": "string",
+            "minLength": 1
+          },
+          "script": {
+            "description": "相对插件目录的脚本路径，必须正斜杠或反斜杠分隔、不得绝对、不得含盘符、不得含 .. 段。展开为 ./assets/<id>/<script>。",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\\\/])(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+$"
+          },
+          "enabled": {
+            "description": "首次安装时是否启用。缺省 true；更新已有插件时该值被忽略，保留用户在 snowlora.json 里的开关状态。",
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

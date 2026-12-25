@@ -36,7 +36,7 @@ SnowLora 是 QQNT（QQ 9.9.x，Electron 40）的外部注入器：`snowlora.exe`
 
 | id | 名称 | 当前版本 | 用途 | 安装器是否随附 |
 |---|---|---|---|---|
-| `qqnt-liuli-theme` | 琉璃主题 | `1.3.5+snowlora.2` | 毛玻璃风格的 QQNT 主题，支持壁纸、配色和动效 | 是，可在线更新 |
+| `qqnt-liuli-theme` | 琉璃主题 | `1.3.5+snowlora.16` | 毛玻璃风格的 QQNT 主题，支持壁纸、配色和动效 | 是，可在线更新 |
 
 ## 从本地安装
 

@@ -32,17 +32,16 @@ SnowLora 是 QQNT（QQ 9.9.x，Electron 40）的外部注入器：`snowlora.exe`
 
 ## 插件列表
 
-当前索引仅收录 `qqnt-liuli-theme`，最低要求 SnowLora `0.3.0`。
+当前索引收录琉璃主题和 QQ 增强，均需 SnowLora `0.3.0` 或更高版本。
 
 | id | 名称 | 当前版本 | 用途 | 安装器是否随附 |
 |---|---|---|---|---|
 | `qqnt-liuli-theme` | 琉璃主题 | `1.3.5+snowlora.40` | 毛玻璃风格的 QQNT 主题，支持壁纸、配色和动效 | 是，可在线更新 |
+| `qq-enhance` | [QQ 增强](https://github.com/LilycleHeart/qqnt-enhance/releases/latest) | `1.4.0+snowlora.3` | 消息、输入和本地表情增强 | 否，可在线安装和更新 |
 
 ## 从本地安装
 
 离线安装或安装索引之外的插件时，在设置页选择「从本地安装」，打开开发者发布的 `<id>-<version>.zip`。核对页面上的插件 id、名称、版本及文件来源，再确认安装。设置页会提示「来自本地文件，未经校验」，确认后仍会安全解压、备份和合并规则，并支持回滚。
-
-`qq-enhance` 由作者通过 GitHub Releases 提供 zip，可从本地安装。[QQ 增强发布页](https://github.com/LilycleHeart/qqnt-enhance/releases)
 
 ## 目录结构
 

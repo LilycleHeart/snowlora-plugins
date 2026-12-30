@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-12-25T20:52:46Z",
+  "updatedAt": "2026-12-30T03:35:58Z",
   "snowlora": {
     "version": "0.3.0",
     "url": "https://github.com/SnowLuma/SnowLora/releases/latest"
@@ -12,12 +12,12 @@
       "author": "LilycleHeart",
       "repo": "LilycleHeart/qqnt-liuli-theme",
       "description": "毛玻璃风格的 QQNT 主题，支持壁纸、配色和动效",
-      "version": "1.3.5+snowlora.16",
+      "version": "1.3.5+snowlora.40",
       "minSnowLora": "0.3.0",
-      "url": "https://github.com/LilycleHeart/qqnt-liuli-theme/releases/download/v1.3.5%2Bsnowlora.16/qqnt-liuli-theme-1.3.5%2Bsnowlora.16.zip",
-      "sha256": "ea8f92a1cc50330d5f694975be5971a4bc54fb14d7f8947025b01832243ef2c1",
-      "size": 327293,
-      "notes": "完善 Markdown 与离线公式渲染；新增群成员昵称阴影自定义。"
+      "url": "https://github.com/LilycleHeart/qqnt-liuli-theme/releases/download/v1.3.5%2Bsnowlora.40/qqnt-liuli-theme-1.3.5%2Bsnowlora.40.zip",
+      "sha256": "6bad81b9ef644bb1cda7a5cd56a482d6097c796f3a6f3697ff550424c9a9fc90",
+      "size": 458657,
+      "notes": "新增本地壁纸库、播放列表、Wallpaper Engine 和网络壁纸，支持自动轮换与视频播放规则。迷你窗可跟随聊天壁纸并单独调整模糊度。新增经典底部导航和隐藏昵称选项，改进历史消息加载、QQ 个性气泡及表态对齐。"
     }
   ]
 }

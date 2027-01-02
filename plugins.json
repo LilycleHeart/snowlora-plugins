@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-12-31T03:03:20Z",
+  "updatedAt": "2027-01-02T06:32:42Z",
   "snowlora": {
     "version": "0.3.0",
     "url": "https://github.com/SnowLuma/SnowLora/releases/latest"
@@ -31,6 +31,19 @@
       "sha256": "060d4fcfc8ae017afcdc69cdf2f9398eb0dd1353b50ad7dd3661f262deff63a2",
       "size": 115046,
       "notes": "新增斜杠搜索本地表情和按需暂停 QQ 自动更新，两项默认关闭。设置页支持 Ctrl + K 搜索，分区展示 GitHub 和 Telegram 同步状态。支持本地表情、消息防撤回、记住浏览位置和右键复读。"
+    },
+    {
+      "id": "snowloramiaoassistant",
+      "name": "喵喵助手",
+      "author": "HertaTeam",
+      "repo": "HertaTeam/SnowLoraMiaoAssistant",
+      "description": "在 QQ 输入框内自动按规则改写文本：替换规则、断句加喵、句末随机颜文字",
+      "version": "1.1.0+snowlora.1",
+      "minSnowLora": "0.3.0",
+      "url": "https://github.com/HertaTeam/SnowLoraMiaoAssistant/releases/download/v1.1.0%2Bsnowlora.1/snowloramiaoassistant-1.1.0%2Bsnowlora.1.zip",
+      "sha256": "9699548aa4c029bff3640f762c9f083f25aca3d099477c59f95fbea4ba8068d4",
+      "size": 53826,
+      "notes": "喵喵助手 SnowLora 版首个版本，把 cat-apk 的文本改写引擎移植到 Windows 版 QQNT。\n\n- 文本替换规则（每行「原词=替换词」，支持 = / ＝ / →，按顺序应用）\n- 断句追加（默认「喵」）与句末随机颜文字（内置 54 个猫咪颜文字，可自定义）\n- 标点触发（。！!？?）/ 实时处理两种模式，实时模式带流式输入防抖（默认 800ms）\n- 发送时兜底处理：消息发出前做最终改写，实时模式在这里补颜文字\n- 600ms 写入回显跳过、提示词防护，只处理单段纯文本草稿（引用/@/多行/富文本跳过）\n- 设置页「QQ 设置 → 喵喵助手」：功能、替换规则、颜文字、试改预览、关于\n- 配置保存在 %APPDATA%\\QQ\\snowlora\\snowloramiaoassistant\\config.json，日志不记录聊天内容\n- 需要 SnowLora 0.3.0 及以上；AGPL-3.0（沿用 cat-apk）\n"
     }
   ]
 }
